@@ -262,7 +262,7 @@ window.NAV_STYLE = {
 
 // Client logos shown at the top of each pod (drop files in media/logos/). Until a logo exists, the client name shows instead.
 window.LOGOS = {
-  // 'Nostalgia & Noise': 'media/logos/nostalgia-and-noise.png', // waiting for the NN Box Logo file
+  'Nostalgia & Noise': 'media/logos/nostalgia-and-noise.svg', // her NN Box Logo (Desktop)
 };
 
 // Names shown on each post instead of the date (people first). Posts not listed show their caption.
