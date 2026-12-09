@@ -471,7 +471,7 @@ function showClip() {
 const partnersHTML = list => {
   if (!list || !list.length) return "";
   const one = list.map(x => Array.isArray(x) ? x : [x, ""]).map(([name, h]) =>
-    `<li title="${esc(name)}">${h ? `<img src="media/logos/p/${h}.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}<span>${esc(name)}</span></li>`).join("");
+    `<li title="${esc(name.replace(/\n/g, " "))}">${h ? `<img src="media/logos/p/${h}.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}<span>${esc(name).replace(/\n/g, "<br>")}</span></li>`).join("");
   const label = `<p class="mq-label">Brands I partnered with</p>`;
   // a few logos just sit still, each once; a longer list drifts in a loop (one copy trails the other so it never jumps)
   if (list.length <= 6) return `${label}<div class="mq still" aria-label="Brands I partnered with"><ul>${one}</ul></div>`;

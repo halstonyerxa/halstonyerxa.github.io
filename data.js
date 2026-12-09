@@ -212,7 +212,7 @@ const ROLE = 'Creative directed the shoot. Edited and strategized the rollout.';
 const INFO = {
   'The Hangar Experience': { role: ROLE, venue: 'Dallas Executive Airport', partners: [
     ['Jack Daniel’s', 'jackdaniels_us'], ['Stella Artois', 'stellaartois'], ['Corona', 'corona'], ['Bloom Nutrition', 'bloomsupps'],
-    ['Manhattan Project Beer Co.', 'manhattanprojectbeer'], ['Spiked Ade', 'drinkspikedade'], ['Vamos', 'drinkvamos'], ['FK Body', 'fkbodyfit'],
+    ['Manhattan Project\nBeer Co.', 'manhattanprojectbeer'], ['Spiked Ade', 'drinkspikedade'], ['Vamos', 'drinkvamos'], ['FK Body', 'fkbodyfit'],
     ['Gallery DeFi', 'gallerydefi'], ['Nosta', 'withnosta'], ['VVAULT', 'vaultvv']] },
   'Garden Gallery': { role: ROLE, venue: 'East Dock', partners: [ ['East Dock', 'east.dock'],
     ['vitaminwater', 'vitaminwater'], ['smartwater', 'smartwater'], ['Monaco', 'drinkmonaco'], ['Montucky Cold Snacks', 'montuckycoldsnacks'],
