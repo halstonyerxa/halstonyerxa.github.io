@@ -450,3 +450,8 @@ body.lifestyle .topnav a:not(.cta):hover { color: #f0a5ee; border-bottom-color: 
   .card .media { height: auto; width: 100%; }
   .feed { width: 100%; height: auto; overflow: visible; flex: none; }
 }
+/* phones: every tile the same shape, so photos and videos line up with no gaps */
+@media (max-width: 760px) {
+  .grid { align-items: stretch; }
+  .grid .card .media, .grid .card.photo .media, .grid .card.big .media { aspect-ratio: 4 / 5 !important; height: auto !important; }
+}
