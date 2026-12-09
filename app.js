@@ -666,11 +666,12 @@ const POD = {
         i.classList.toggle('invalid', bad); if (bad) ok = false;
       });
       if (!ok) return;
-      // send it to Netlify Forms (the hidden copies in index.html tell Netlify these forms exist); show thanks either way
+      // send it to Formspree (emails Halston); show thanks either way
       const data = new FormData(f);
-      data.set('form-name', side === 'style' ? 'join-the-movement' : 'work-together');
       if (side !== 'style') data.set('need', data.getAll('need').join(', '));
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() }).catch(() => {});
+      data.set('_subject', side === 'style' ? 'New HY Lifestyle signup' : 'New inquiry: Let’s work together');
+      const FORMSPREE = side === 'style' ? 'https://formspree.io/f/mrpkbndr' : 'https://formspree.io/f/mnpvnerr';
+      fetch(FORMSPREE, { method: 'POST', headers: { 'Accept': 'application/json' }, body: data }).catch(() => {});
       f.outerHTML = side === 'style' ? `<p class="done">You're in. Welcome to the HY Life.</p>` : `<p class="done">Thank you. I'll be in touch soon.</p>`;
 
     };
