@@ -213,14 +213,14 @@ const INFO = {
   'The Hangar Experience': { role: ROLE, venue: 'Dallas Executive Airport', partners: [
     ['Jack Daniel’s', 'jackdaniels_us'], ['Stella Artois', 'stellaartois'], ['Corona', 'corona'], ['Bloom Nutrition', 'bloomsupps'],
     ['Manhattan Project Beer Co.', 'manhattanprojectbeer'], ['Spiked Ade', 'drinkspikedade'], ['Vamos', 'drinkvamos'], ['FK Body', 'fkbodyfit'],
-    ['Gallery DeFi', 'gallerydefi'], ['Nosta', 'withnosta'], ['Vault', 'vaultvv']] },
+    ['Gallery DeFi', 'gallerydefi'], ['Nosta', 'withnosta'], ['VVAULT', 'vaultvv']] },
   'Garden Gallery': { role: ROLE, venue: 'East Dock', partners: [ ['East Dock', 'east.dock'],
     ['vitaminwater', 'vitaminwater'], ['smartwater', 'smartwater'], ['Monaco', 'drinkmonaco'], ['Montucky Cold Snacks', 'montuckycoldsnacks'],
     ['Loverboy', 'drinkloverboy'], ['Elevate Coffee Trading', 'elevatecoffeetrading'], ['Kota Wellness', 'kota.wellness'], ['Tea Notes', 'teanotes.co']] },
   'Without White Walls': { role: ROLE, venue: 'Green Light Social', partners: [['Green Light Social', 'greenlightsocialdtx']] },
   'Studio Saturdays': { venue: 'Nostalgia Studio', partners: [
     ['High Noon', 'highnoonsunsips'], ['Monaco', 'drinkmonaco'], ['Epic Western', 'epicwestern'], ['Four Corners Brewing', 'fcbrewing'],
-    ['The Stewpot', 'stewpotdallas'], ['GPL House Series', 'gplhouseseries'], ['Studio Sessions', 'studiosessionsdtx'], ['Vault', 'vaultvv']] },
+    ['The Stewpot', 'stewpotdallas'], ['GPL House Series', 'gplhouseseries'], ['Studio Sessions', 'studiosessionsdtx'], ['VVAULT', 'vaultvv']] },
   'Art & Music Fair': { venue: 'Four Corners Brewing', partners: [
     ['JD Sports', 'jdsportsus'], ['Four Corners Brewing', 'fcbrewing'], ['GPL House Series', 'gplhouseseries'], ['CD Club', 'cdclubuncut'],
     ['Courtesy Of', 'courtesy.of__'], ['While We’re Young', 'whilewereyoung____'], ['Astre', 'astre.is']] },
