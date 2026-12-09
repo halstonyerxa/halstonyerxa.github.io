@@ -207,17 +207,18 @@ window.WHEEL = {
   const hangar = camps.find(c => c.label === 'Nostalgia Airways');
   if (hangar) { hangar.label = 'The Hangar Experience'; Object.assign(hangar.pod, { title: 'The Hangar Experience', client: 'Nostalgia Airways' }); }
   // Halston's role, where the venue was, and the partners ranked biggest name first (from the event captions on Instagram, Dec 8)
-const ROLE = 'Creative directed the shoot. Edited and strategized the rollout.';
+// one line per campaign: what it was + what she did (Halston, Dec 9: the old two-line version felt too long)
+const ROLE = 'creative directed, shot, edited and strategized by me.';
 // [name, Instagram handle]; the handle finds the logo in media/logos/p/
 const INFO = {
-  'The Hangar Experience': { role: ROLE, venue: 'Dallas Executive Airport', partners: [
+  'The Hangar Experience': { brief: 'From the first clue to the landing, ' + ROLE, venue: 'Dallas Executive Airport', partners: [
     ['Jack Daniel’s', 'jackdaniels_us'], ['Stella Artois', 'stellaartois'], ['Corona', 'corona'], ['Bloom Nutrition', 'bloomsupps'],
     ['Manhattan Project\nBeer Co.', 'manhattanprojectbeer'], ['Spiked Ade', 'drinkspikedade'], ['Vamos', 'drinkvamos'], ['FK Body', 'fkbodyfit'],
     ['Gallery DeFi', 'gallerydefi'], ['Nosta', 'withnosta'], ['VVAULT', 'vaultvv']] },
-  'Garden Gallery': { role: ROLE, venue: 'East Dock', partners: [ ['East Dock', 'east.dock'],
+  'Garden Gallery': { brief: 'The second annual Garden Gallery, ' + ROLE, venue: 'East Dock', partners: [ ['East Dock', 'east.dock'],
     ['vitaminwater', 'vitaminwater'], ['smartwater', 'smartwater'], ['Monaco', 'drinkmonaco'], ['Montucky Cold Snacks', 'montuckycoldsnacks'],
     ['Loverboy', 'drinkloverboy'], ['Elevate Coffee Trading', 'elevatecoffeetrading'], ['Kota Wellness', 'kota.wellness'], ['Tea Notes', 'teanotes.co']] },
-  'Without White Walls': { role: ROLE, venue: 'Green Light Social', partners: [['Green Light Social', 'greenlightsocialdtx']] },
+  'Without White Walls': { brief: 'The third annual Without White Walls, ' + ROLE, venue: 'Green Light Social', partners: [['Green Light Social', 'greenlightsocialdtx']] },
   'Studio Saturdays': { venue: 'Nostalgia Studio', partners: [
     ['High Noon', 'highnoonsunsips'], ['Monaco', 'drinkmonaco'], ['Epic Western', 'epicwestern'], ['Four Corners Brewing', 'fcbrewing'],
     ['The Stewpot', 'stewpotdallas'], ['GPL House Series', 'gplhouseseries'], ['Studio Sessions', 'studiosessionsdtx'], ['VVAULT', 'vaultvv']] },
