@@ -207,7 +207,7 @@ window.WHEEL = {
   const hangar = camps.find(c => c.label === 'Nostalgia Airways');
   if (hangar) { hangar.label = 'The Hangar Experience'; Object.assign(hangar.pod, { title: 'The Hangar Experience', client: 'Nostalgia Airways' }); }
   // Halston's role, where the venue was, and the partners ranked biggest name first (from the event captions on Instagram, Dec 8)
-const ROLE = 'Creative directed the shoot. Strategized the rollout.';
+const ROLE = 'Creative directed the shoot. Edited and strategized the rollout.';
 // [name, Instagram handle]; the handle finds the logo in media/logos/p/
 const INFO = {
   'The Hangar Experience': { role: ROLE, venue: 'Dallas Executive Airport', partners: [

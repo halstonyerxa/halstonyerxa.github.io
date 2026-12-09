@@ -572,6 +572,7 @@ const POD = {
       <div class="panel text-panel">
         <h1>Halston Yerxa</h1>
         <p>Most brands post. Few get followed. I build brands worth following: strategy, shoots, posting and community, all handled by one person, so you can get back to being the CEO.</p>
+        <p>Shot and edited by me in Premiere, CapCut and Canva. Fluent in AI tools.</p>
         <p class="soft">Based in Dallas, working anywhere. I've worked with brands across events, art, music, nightlife, beauty, fashion and spirits.</p>
         ${workedHTML()}
 
@@ -583,6 +584,7 @@ const POD = {
         <div class="svc"><h3>Shoots</h3><b>from $1,100</b><p>Half or full day. Photo and video, ready to post.</p></div>
         <div class="svc"><h3>Single assets</h3><b>from $450</b><p>A reel, an event recap or a graphic.</p></div>
         <div class="svc"><h3>Behind the scenes</h3><b>$200/hr</b><p>BTS shooting and editing. Two-hour minimum.</p></div>
+        <div class="svc tools"><h3>Tools</h3><p>Premiere · CapCut · Canva · AI</p></div>
       </div>`,
     camo: () => `
       <div class="camo-art"></div>
