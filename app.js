@@ -645,7 +645,7 @@ const POD = {
 
     const cls = `card ${big ? 'big' : 'small'}${p.t === 'video' ? '' : ' photo'}${p.url ? '" data-url="' + p.url + '" title="Open on ' + where : ''}`;
     if (p.t === 'video') return `<figure class="${cls}"><div class="media"><video data-src="${p.src}" poster="${p.poster || ''}" muted loop playsinline preload="none"></video><span class="sound">Sound off</span>${meta}</div></figure>`;
-    return `<figure class="${cls}"><div class="media"><img src="${p.src}" alt="${esc(name)}" loading="lazy">${meta}</div></figure>`;
+    return `<figure class="${cls}"><div class="media"><img src="${p.src}" alt="${esc(name)}" decoding="async" fetchpriority="high">${meta}</div></figure>`;
   }
 
 

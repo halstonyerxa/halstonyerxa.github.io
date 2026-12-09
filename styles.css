@@ -471,3 +471,7 @@ body.lifestyle .topnav a:not(.cta):hover { color: #f0a5ee; border-bottom-color: 
 .intro-panel { justify-content: safe flex-end; overflow-y: auto; scrollbar-width: none; }
 .intro-panel::-webkit-scrollbar { display: none; }
 .intro-panel h1 { font-size: clamp(56px, min(9vw, 13vh), 150px); padding-top: .08em; }
+/* Dec 9: soft shimmer while a post's image is still on its way, instead of a flat empty box */
+.pod .card .media, .card .media { background: linear-gradient(100deg, rgba(0,0,0,.06) 30%, rgba(255,255,255,.18) 50%, rgba(0,0,0,.06) 70%) 0 0 / 300% 100%; animation: hy-shimmer 1.4s linear infinite; }
+@keyframes hy-shimmer { to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .card .media { animation: none; } }
