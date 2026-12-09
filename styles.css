@@ -462,3 +462,6 @@ body.lifestyle .topnav a:not(.cta):hover { color: #f0a5ee; border-bottom-color: 
 .stats b { font-variant-numeric: tabular-nums; }
 .pod .mq span { text-align: center; }
 .meta span, .tile figcaption span, .tile .hover { font-variant-numeric: tabular-nums; }
+.pod .intro-panel .client { display: flex; align-items: center; gap: 10px; opacity: 1; }
+.pod .intro-panel .client span { opacity: .6; }
+.pod .intro-panel .client .client-mark { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; }

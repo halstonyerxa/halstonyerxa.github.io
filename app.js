@@ -480,6 +480,10 @@ const partnersHTML = list => {
 // brands Halston has worked with, as a moving logo strip on About
 const WORKED = [['Nostalgia & Noise', 'nostalgiaandnoise'], ['Insomniac Radio', 'insomniacradio'], ['Breakaway', 'breakaway'], ['Nostalgia Airways', 'nostalgiaairways'],
   ['NoiseHouse', 'noisehouse'], ['Epic Western', 'epicwestern'], ['STIMA', 'take.stima'], ['Caption Collection', 'thecaption.co'], ['Beautyfor', 'beautyfor']];
+// client line: brand mark (their Instagram picture) next to the name (Halston, Dec 9)
+const CLIENT_MARK = { 'Nostalgia & Noise': 'nostalgiaandnoise', 'Nostalgia Airways': 'nostalgiaairways', 'Breakaway': 'breakaway' };
+const clientHTML = c => { if (!c) return ''; const h = CLIENT_MARK[c.split(' · ')[0]];
+  return `<p class="client">${h ? `<img class="client-mark" src="media/logos/p/${h}.jpg" alt="" onerror="this.remove()">` : ''}<span>${esc(c)}</span></p>`; };
 const workedHTML = () => partnersHTML(WORKED).replace(/Brands I partnered with/g, 'Brands I’ve worked with');
 const POD = {
     gallery: p => {
@@ -491,7 +495,7 @@ const POD = {
       const logo = p.client && (window.LOGOS || {})[p.client];
       return `
         <div class="panel intro-panel">
-          ${logo ? `<img class="logo" src="${logo}" alt="${esc(p.client)}">` : p.client ? `<p class="client">${esc(p.client)}</p>` : ''}
+          ${logo ? `<img class="logo" src="${logo}" alt="${esc(p.client)}">` : clientHTML(p.client)}
           <h1>${esc(p.title)}</h1>
           <p class="brief">${esc(p.brief)}</p>
           ${p.role ? `<p class="role">${esc(p.role)}</p>` : ""}
@@ -511,7 +515,7 @@ const POD = {
       const stat = x => { const q = x.k && POSTS[x.k]; return (q && metric(q)) || (x.v ? `${x.v} views` : x.cm ? `${x.cm} comments` : ''); };
       return `
         <div class="panel intro-panel">
-          ${p.client ? `<p class="client">${esc(p.client)}</p>` : ''}
+          ${clientHTML(p.client)}
           <h1>${esc(p.title)}</h1>
           <p class="brief">${esc(p.brief)}</p>
           ${statsHTML(p.stats)}
@@ -531,7 +535,7 @@ const POD = {
       const items = keys.map(k => POSTS[k] && { ...POSTS[k], key: k }).filter(Boolean).sort((a, b) => when(a) - when(b));
       return `
         <div class="panel intro-panel">
-          ${p.client ? `<p class="client">${esc(p.client)}</p>` : ''}
+          ${clientHTML(p.client)}
           <h1>${esc(p.title)}</h1>
           <p class="brief">${esc(p.brief)}</p>
           ${statsHTML(p.stats)}
@@ -551,7 +555,7 @@ const POD = {
                  v: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5M10 11.5v6l5-3z"/></svg>' };
   return `
     <div class="panel intro-panel">
-      ${p.client ? `<p class="client">${esc(p.client)}</p>` : ''}
+      ${clientHTML(p.client)}
       <h1>${esc(p.title)}</h1>
       <p class="brief">${esc(p.brief)}</p>
       ${statsHTML(p.stats)}
