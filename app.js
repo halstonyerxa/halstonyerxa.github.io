@@ -87,6 +87,21 @@
     const gapEm = 0.28;
     const widthEm = labelW() / cur + ems.reduce((s, w) => s + w, 0) + gapEm * ems.length;
 
+    // phones: only the newest wheel shows, centered; the path above it becomes a small "you are here" line
+    const mobile = innerWidth <= 760 && drums.length > 0;
+    row.classList.toggle('m-stack', mobile);
+    let crumb = document.getElementById('crumb');
+    if (!crumb) { crumb = document.createElement('div'); crumb.id = 'crumb'; stage.appendChild(crumb); }
+    crumb.textContent = mobile ? [label.textContent.trim(), ...drums.slice(0, -1).map(d => d.items[activeIndex(d)].firstChild.textContent.trim())].join(' · ') : '';
+    crumb.classList.toggle('show', mobile);
+    if (mobile) {
+      const lastPx = ems[ems.length - 1];
+      const fs = Math.max(baseFs() * 0.45, Math.min(baseFs() * (drums.length > 1 ? 1.7 : 1), (innerWidth - 40) / lastPx));
+      row.style.fontSize = fs + 'px';
+      row.style.marginLeft = "0px"; // the newest wheel is pinned to the middle by CSS (.row.m-stack)
+      return;
+    }
+
     if (!drums.length) { row.style.fontSize = ''; centerLabel(); return; }
     // the newest wheel sits in the middle of the screen; the words before it slide off to the left
     const room = innerWidth - pad * 2;
@@ -390,7 +405,7 @@ function showClip() {
       current.index = nextIndex;
       if (current.level !== "nav") drums[current.level].target = nextIndex; // keep the wheel in sync behind the pod
       fillPod();
-      track.scrollLeft = 0;
+      track.scrollLeft = 0; track.scrollTop = 0;
       // jump (unseen) to the far side, then glide in, so the next one arrives from the direction you are going
       pod.classList.remove('swap-out-left', 'swap-out-right');
       pod.classList.add('swap-in', dir > 0 ? 'swap-out-right' : 'swap-out-left');
@@ -430,7 +445,7 @@ function showClip() {
     });
     $('#count').textContent = `${String(at + 1).padStart(2, '0')} / ${String(sibs.length).padStart(2, '0')}`;
 
-    track.scrollLeft = 0;
+    track.scrollLeft = 0; track.scrollTop = 0;
     track.innerHTML = POD[p.kind](p) + (sibs.length > 1
       ? `<div class="panel next-panel" id="nextp"><small>Next</small><strong>${next.label}</strong></div>` : '');
     const np = $('#nextp'); if (np) np.onclick = () => step(1);

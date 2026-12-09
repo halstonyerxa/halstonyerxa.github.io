@@ -410,3 +410,43 @@ body:not(.lifestyle) .pod .chips input:checked + span, body:not(.lifestyle) .pod
 body.lifestyle .topnav a { color: #f0a5ee; }
 body.lifestyle .topnav a:not(.cta):hover { color: #f0a5ee; border-bottom-color: #f0a5ee; }
 @media (max-width: 760px) { .topnav { gap: 12px; } .topnav a:not(.cta) { display: inline-flex; height: 34px; } }
+
+/* ======== phones (Dec 8): one wheel at a time, path as a small line above, calmer top bar ======== */
+#crumb { display: none; }
+@media (max-width: 760px) {
+  .row.m-stack > #label, .row.m-stack > .drum.parent { opacity: 0 !important; pointer-events: none; }
+  #crumb.show { display: block; position: absolute; left: 20px; right: 20px; top: calc(50% - 6.6em); z-index: 2; text-align: center;
+    font-family: var(--display); text-transform: uppercase; letter-spacing: .04em; font-size: 15px; line-height: 1.2; color: #fff; pointer-events: none; }
+  body.lifestyle #crumb.show { color: #f0a5ee; }
+  .stage.at-gate #crumb { display: none; }
+  .topnav { gap: 10px; right: 14px; }
+  .topnav a:not(.cta) { font-size: 10px; letter-spacing: .06em; padding: 0 2px; }
+  .topnav .cta { font-size: 10px; letter-spacing: .06em; padding-left: 11px; padding-right: 11px; }
+  .back { left: 14px; width: 34px; padding: 0 !important; justify-content: center; }
+  .back svg { width: 18px; height: 18px; }
+  .back.show ~ .topnav, .stage:has(.back.show) .topnav { left: 58px; justify-content: flex-end; }
+  html, body { overflow-x: hidden; }
+}
+@media (max-width: 760px) {
+  .row.m-stack > .drum:not(.parent):not(.closing) { position: fixed; left: 0; right: 0; margin-inline: auto; top: 50%; translate: 0 -50%; }
+}
+/* phones: projects scroll straight down, no sideways scrolling */
+@media (max-width: 760px) {
+  .pod-bar { padding: 14px 14px 10px; gap: 10px; }
+  .crumbs button, .crumbs i { display: none; }
+  .crumbs b { font-size: 12px; }
+  .pod-nav { white-space: nowrap; flex: none; }
+  .track { flex-direction: column; overflow-x: hidden; overflow-y: auto; align-items: stretch; gap: 14px; padding: 6px 14px 40px; }
+  .panel, .intro-panel { width: 100%; padding-right: 0; justify-content: flex-start; flex: none; }
+  .intro-panel h1 { font-size: 64px; }
+  .intro-panel .brief { font-size: 16px; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .sec-label { padding: 18px 0 0; }
+  .sec-label span { writing-mode: horizontal-tb; transform: none; font-size: 40px; }
+  .grid { grid-auto-flow: row dense; grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: auto; width: 100%; flex: none; }
+  .grid .card.big { grid-row: auto; grid-column: span 2; }
+  .grid .card .media, .grid .card.big .media { height: auto; width: 100%; }
+  .card { align-self: stretch; }
+  .card .media { height: auto; width: 100%; }
+  .feed { width: 100%; height: auto; overflow: visible; flex: none; }
+}
