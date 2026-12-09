@@ -614,7 +614,7 @@ const POD = {
           <p class="ask">What do you need help with?</p>
           <div class="chips">
 
-            ${['Social media', 'Event campaign', 'UGC', 'Interviews', 'Graphics', 'A shoot', 'Not sure yet'].map(n =>
+            ${['Social media management', 'Strategy', 'Consulting', 'Brand identity', 'Event campaign', 'UGC', 'Interviews', 'Graphics', 'A shoot', 'Not sure yet'].map(n =>
               `<label><input type="checkbox" name="need" value="${n}"><span>${n}</span></label>`).join('')}
           </div>
           <label>Anything else?<textarea name="message" rows="3"></textarea></label>
