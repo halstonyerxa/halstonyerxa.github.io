@@ -466,3 +466,8 @@ body.lifestyle .topnav a:not(.cta):hover { color: #f0a5ee; border-bottom-color: 
 .pod .intro-panel .client span { opacity: .6; }
 .pod .intro-panel .client .client-mark { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; }
 .intro-panel .logo { height: 26px; max-height: none; max-width: 140px; margin-bottom: 8px; display: block; }
+
+/* Dec 9: long event intros were clipped at the top on shorter screens */
+.intro-panel { justify-content: safe flex-end; overflow-y: auto; scrollbar-width: none; }
+.intro-panel::-webkit-scrollbar { display: none; }
+.intro-panel h1 { font-size: clamp(56px, min(9vw, 13vh), 150px); padding-top: .08em; }
