@@ -460,3 +460,4 @@ body.lifestyle .topnav a:not(.cta):hover { color: #f0a5ee; border-bottom-color: 
 .card .sound { cursor: pointer; pointer-events: auto; z-index: 2; }
 .card .sound:hover { background: rgba(11,11,11,.85); }
 .stats b { font-variant-numeric: tabular-nums; }
+.pod .mq span { text-align: center; }
