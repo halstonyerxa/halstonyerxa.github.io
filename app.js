@@ -482,7 +482,7 @@ const WORKED = [['Nostalgia & Noise', 'nostalgiaandnoise'], ['Insomniac Radio', 
   ['NoiseHouse', 'noisehouse'], ['Epic Western', 'epicwestern'], ['STIMA', 'take.stima'], ['Caption Collection', 'thecaption.co'], ['Beautyfor', 'beautyfor']];
 // client line: brand mark (their Instagram picture) next to the name (Halston, Dec 9)
 const CLIENT_MARK = { 'Nostalgia & Noise': 'nostalgiaandnoise', 'Nostalgia Airways': 'nostalgiaairways', 'Breakaway': 'breakaway' };
-const clientHTML = c => { if (!c) return ''; const h = CLIENT_MARK[c.split(' · ')[0]];
+const clientHTML = c => { if (!c) return ''; const L = (window.LOGOS || {})[c]; if (L) return `<img class="logo" src="${L}" alt="${esc(c)}">`; const h = CLIENT_MARK[c.split(' · ')[0]];
   return `<p class="client">${h ? `<img class="client-mark" src="media/logos/p/${h}.jpg" alt="" onerror="this.remove()">` : ''}<span>${esc(c)}</span></p>`; };
 const workedHTML = () => partnersHTML(WORKED).replace(/Brands I partnered with/g, 'Brands I’ve worked with');
 const POD = {
@@ -495,7 +495,7 @@ const POD = {
       const logo = p.client && (window.LOGOS || {})[p.client];
       return `
         <div class="panel intro-panel">
-          ${logo ? `<img class="logo" src="${logo}" alt="${esc(p.client)}">` : clientHTML(p.client)}
+          ${clientHTML(p.client)}
           <h1>${esc(p.title)}</h1>
           <p class="brief">${esc(p.brief)}</p>
           ${p.role ? `<p class="role">${esc(p.role)}</p>` : ""}

@@ -262,7 +262,7 @@ window.NAV_STYLE = {
 
 // Client logos shown at the top of each pod (drop files in media/logos/). Until a logo exists, the client name shows instead.
 window.LOGOS = {
-  // 'Nostalgia & Noise': 'media/logos/nostalgia-and-noise.png',
+  'Nostalgia & Noise': 'media/logos/nostalgia-and-noise.png', // globe + script lockup from the Nostalgia Brand Deck (p. 24), recoloured black
 };
 
 // Names shown on each post instead of the date (people first). Posts not listed show their caption.
