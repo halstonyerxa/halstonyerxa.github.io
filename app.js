@@ -573,7 +573,7 @@ const POD = {
         <h1>Halston Yerxa</h1>
         <p>Most brands post. Few get followed. I build brands worth following: strategy, shoots, posting and community, all handled by one person, so you can get back to being the CEO.</p>
         <p>Shot and edited by me in Premiere, CapCut and Canva. Fluent in AI tools.</p>
-        <p class="soft">Based in Dallas, working anywhere. I've worked with brands across events, art, music, nightlife, beauty, fashion and spirits.</p>
+        <p class="soft">Based in Dallas, working anywhere.</p>
         ${workedHTML()}
 
       </div>`,
