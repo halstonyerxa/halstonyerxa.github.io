@@ -831,23 +831,33 @@ function intro() {
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(intro);
 })();
 
-// Stats count up from 0 whenever a pod with numbers opens (Halston, Dec 9)
+// Every number on the site counts up from 0 when it comes into view: pod stats, post cards, feed tiles (Halston, Dec 9)
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const run = b => {
-    const txt = b.textContent, m = txt.match(/^(\D*?)([\d,]*\.?\d+)(.*)$/); if (!m) return;
-    const [, pre, numStr, post] = m, target = parseFloat(numStr.replace(/,/g, '')), dec = (numStr.split('.')[1] || '').length;
-    const commas = numStr.includes(','), t0 = performance.now(), dur = 2200;
-    const fmt = n => { let s = n.toFixed(dec); if (commas) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return pre + s + post; };
+  const SEL = '.stats b, .meta span, .tile figcaption span, .tile .hover';
+  const DUR = 2200;
+  const parse = el => {
+    const txt = el.dataset.n || el.textContent, m = txt.match(/^(\D*?)([\d,]*\.?\d+)(.*)$/s); if (!m) return null;
+    el.dataset.n = txt;
+    const [, pre, numStr, post] = m, dec = (numStr.split('.')[1] || '').length, commas = numStr.includes(',');
+    return { txt, target: parseFloat(numStr.replace(/,/g, '')),
+      fmt: n => { let x = n.toFixed(dec); if (commas) x = x.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return pre + x + post; } };
+  };
+  const run = el => {
+    const p = parse(el); if (!p) return;
+    const t0 = performance.now();
     const step = now => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      b.textContent = k < 1 ? fmt(target * e) : txt;
+      const k = Math.min(1, (now - t0) / DUR), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = k < 1 ? p.fmt(p.target * e) : p.txt;
       if (k < 1) requestAnimationFrame(step);
     };
-    b.textContent = fmt(0); requestAnimationFrame(step);
+    requestAnimationFrame(step);
   };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); run(e.target); } }), { threshold: 0.2 });
+  const prime = el => { const p = parse(el); if (!p) return; el.textContent = p.fmt(0); io.observe(el); };
   new MutationObserver(muts => muts.forEach(mu => mu.addedNodes.forEach(n => {
     if (n.nodeType !== 1) return;
-    (n.matches('.stats') ? [n] : [...n.querySelectorAll('.stats')]).forEach(s => s.querySelectorAll('b').forEach(run));
+    if (n.matches(SEL)) prime(n);
+    n.querySelectorAll(SEL).forEach(prime);
   }))).observe(document.body, { childList: true, subtree: true });
 })();
