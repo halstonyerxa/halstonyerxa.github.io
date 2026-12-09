@@ -351,16 +351,19 @@ function drawCollage() {
   showClip();
 }
 function showClip() {
-  const old = bg.querySelectorAll(".layer");
-  old.forEach(el => { el.classList.remove("show"); setTimeout(() => { if (el.tagName === "VIDEO") { el.pause(); el.removeAttribute("src"); el.load(); } el.remove(); }, 1000); });
-  if (!reel.length) return;
+  // Halston, Dec 9: no flash between clips. The old clip keeps playing underneath until the new one
+  // has fully dissolved in on top, then it is removed.
+  const old = [...bg.querySelectorAll(".layer")];
+  const drop = el => { if (el.tagName === "VIDEO") { el.pause(); el.removeAttribute("src"); el.load(); } el.remove(); };
+  if (!reel.length) { old.forEach(el => { el.classList.remove("show"); setTimeout(() => drop(el), 1600); }); return; }
   const p = reel[reelAt % reel.length];
   const el = document.createElement(p.t === "video" ? "video" : "img");
   el.className = "layer";
   if (p.t === "video") { Object.assign(el, { muted: true, playsInline: true, loop: true, autoplay: true, poster: p.poster || "" }); el.src = p.src; el.play().catch(() => {}); }
   else el.src = p.src;
   bg.appendChild(el);
-  const reveal = () => requestAnimationFrame(() => el.classList.add("show"));
+  let shown = false;
+  const reveal = () => { if (shown) return; shown = true; requestAnimationFrame(() => el.classList.add("show")); setTimeout(() => old.forEach(drop), 1800); };
   if (p.t === "video") el.addEventListener("loadeddata", reveal, { once: true }); else el.onload = reveal;
   setTimeout(reveal, 1500);
   if (reel.length > 1) reelTimer = setTimeout(() => { reelAt++; showClip(); }, CLIP_SECONDS * 1000);
