@@ -182,9 +182,11 @@ window.WHEEL = {
     const pod = c.pod; if (!pod || !pod.sections) return;
     const flyers = [], features = [];
     pod.sections.forEach(s => (s.posts || []).forEach(k => (/^Flyers/.test(s.title) ? flyers : features).push(k)));
-    // Halston, Dec 9: the Art & Sports "parallels" post is also featured here (it stays in the Art & Sports recap too)
-    if (c.label === 'Nostalgia & Noise') features.unshift('ig-da0k8znm1o');
-    const feat = [...new Set(features)];
+    // Halston, Dec 9: the Art & Sports "parallels" post and "_______ lives here." sit in Flyers
+    // (both also stay in their campaign recaps)
+    const FLYERS = c.label === 'Nostalgia & Noise' ? ['ig-da0k8znm1o', 'ph-dzylsq1ibbs'] : [];
+    flyers.unshift(...FLYERS);
+    const feat = [...new Set(features)].filter(k => !FLYERS.includes(k));
     pod.sections = [{ title: 'Flyers', posts: [...new Set(flyers)].filter(k => !feat.includes(k)) }, { title: 'Features', posts: feat }];
   });
 })();
