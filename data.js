@@ -328,3 +328,20 @@ window.NAMES = {
   const kids = window.WHEEL.children;
   window.WHEEL.children = [...FIRST.map(l => kids.find(c => c.label === l)).filter(Boolean), ...kids.filter(c => !FIRST.includes(c.label))];
 })();
+
+// Posts Halston marked "Not mine" on her numbers page (window.NOT_MINE, from views.js) come off the site.
+(function dropNotMine() {
+  if (/_sorter/.test(location.pathname)) return;
+  const nm = new Set(window.NOT_MINE || []); if (!nm.size) return;
+  const bad = k => { const p = window.POSTS[k]; return nm.has(k.replace(/^x-/, '')) || (p && nm.has(p.code)); };
+  (function walk(node) {
+    (node.children || []).forEach(ch => {
+      if (ch.children) walk(ch);
+      const pod = ch.pod; if (!pod) return;
+      if (pod.posts) pod.posts = pod.posts.filter(k => !bad(k));
+      if (pod.pin) pod.pin = pod.pin.filter(k => !bad(k));
+      if (pod.sections) pod.sections.forEach(s => { if (s.posts) s.posts = s.posts.filter(k => !bad(k)); });
+    });
+  })(window.WHEEL);
+  for (const tiles of Object.values(window.FEEDS || {})) for (let i = tiles.length - 1; i >= 0; i--) if (nm.has(tiles[i].c)) tiles.splice(i, 1);
+})();
