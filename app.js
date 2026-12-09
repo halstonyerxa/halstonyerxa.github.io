@@ -837,7 +837,7 @@ function intro() {
   const run = b => {
     const txt = b.textContent, m = txt.match(/^(\D*?)([\d,]*\.?\d+)(.*)$/); if (!m) return;
     const [, pre, numStr, post] = m, target = parseFloat(numStr.replace(/,/g, '')), dec = (numStr.split('.')[1] || '').length;
-    const commas = numStr.includes(','), t0 = performance.now(), dur = 1400;
+    const commas = numStr.includes(','), t0 = performance.now(), dur = 2200;
     const fmt = n => { let s = n.toFixed(dec); if (commas) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ','); return pre + s + post; };
     const step = now => {
       const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
