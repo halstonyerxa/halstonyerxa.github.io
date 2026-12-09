@@ -85,16 +85,16 @@ window.WHEEL = {
     {
       label: 'Social media management',
       children: [
-        { label: 'Nostalgia & Noise feed', pod: { kind: 'feed', title: 'Nostalgia & Noise', handle: '@nostalgiaandnoise', account: 'nostalgiaandnoise', client: 'Instagram · since Feb 23, 2026',
+        { label: 'Nostalgia & Noise', pod: { kind: 'feed', title: 'Nostalgia & Noise', handle: '@nostalgiaandnoise', account: 'nostalgiaandnoise', client: 'Instagram · since Feb 23, 2026',
           brief: 'I run the Nostalgia & Noise Instagram: strategy, shooting, editing, posting and community.',
           stats: [['Views', '3.3M+'], ['Followers', '+50%'], ['Unique viewers', '340.9K'], ['Profile visits', '47K'], ['Link taps', '5,245'], ['Interactions', '72.1K']],
           posts: Object.keys(window.POSTS).filter(k => /^(nn|ig|ph)-/.test(k)) } },
-        { label: 'Nostalgia Airways feed', pod: { kind: 'feed', title: 'Nostalgia Airways', handle: '@nostalgiaairways', account: 'nostalgiaairways', client: 'Instagram · Oct 22 – Nov 18, 2026',
+        { label: 'Nostalgia Airways', pod: { kind: 'feed', title: 'Nostalgia Airways', handle: '@nostalgiaairways', account: 'nostalgiaairways', client: 'Instagram · Oct 22 – Nov 18, 2026',
           brief: '30 posts in 25 days to launch The Hangar Experience.',
           stats: C.hangar.results, posts: C.hangar.posts } },
-        { label: 'STIMA feed', pod: { kind: 'soon', title: 'STIMA', brief: 'Coming soon.' } },
-        { label: 'Beautyfor feed', pod: { kind: 'soon', title: 'Beautyfor', brief: 'Coming soon.' } },
-        { label: 'Epic Western feed', pod: { kind: 'soon', title: 'Epic Western', brief: 'Coming soon.' } }
+        { label: 'STIMA', pod: { kind: 'soon', title: 'STIMA', brief: 'Coming soon.' } },
+        { label: 'Beautyfor', pod: { kind: 'soon', title: 'Beautyfor', brief: 'Coming soon.' } },
+        { label: 'Epic Western', pod: { kind: 'soon', title: 'Epic Western', brief: 'Coming soon.' } }
       ]
     },
     {
