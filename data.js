@@ -85,7 +85,7 @@ window.WHEEL = {
     {
       label: 'Social media management',
       children: [
-        { label: 'Nostalgia feed', pod: { kind: 'feed', title: 'Nostalgia & Noise', handle: '@nostalgiaandnoise', account: 'nostalgiaandnoise', client: 'Instagram · since Feb 23, 2026',
+        { label: 'Nostalgia & Noise feed', pod: { kind: 'feed', title: 'Nostalgia & Noise', handle: '@nostalgiaandnoise', account: 'nostalgiaandnoise', client: 'Instagram · since Feb 23, 2026',
           brief: 'I run the Nostalgia & Noise Instagram: strategy, shooting, editing, posting and community.',
           stats: [['Views', '3.3M+'], ['Followers', '+50%'], ['Unique viewers', '340.9K'], ['Profile visits', '47K'], ['Link taps', '5,245'], ['Interactions', '72.1K']],
           posts: Object.keys(window.POSTS).filter(k => /^(nn|ig|ph)-/.test(k)) } },
