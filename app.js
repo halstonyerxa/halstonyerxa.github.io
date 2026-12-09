@@ -325,6 +325,7 @@ const views = p => { const m = /([\d,]+) views/.exec(p.nums || ""); return m ? +
 const CLIP_SECONDS = 6;
 let reel = [], reelAt = 0, reelTimer;
 function pickReel(node, others = [], photos = false) {
+  if (node.reelPosts) return node.reelPosts.map(k => POSTS[k]).filter(Boolean); // hand-picked by Halston
   // what this spot has that its neighbours on the wheel do not, so every category shows its own work
   const elsewhere = new Set(others.flatMap(o => postsUnder(o)).map(p => p.src));
   const all = [...new Map(postsUnder(node).map(p => [p.src, p])).values()];

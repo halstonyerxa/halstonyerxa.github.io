@@ -9,6 +9,9 @@ const campaignPod = (id, title, brief, extra = {}) => ({
          stats: C[id].results.length ? C[id].results : C[id].totals, posts: C[id].posts, ...extra }
 });
 
+// Halston, Dec 9: the background reel behind Graphics plays these, in this order
+const GRAPHICS_REEL = ['ig-dzl6mc9nxzi', 'ig-dzqgbsbidvh', 'ig-db5pnpndke', 'ig-dbehjiocbfk', 'ig-dznrwszcc1r', 'ig-dypxs6airq2', 'ig-da0k8znm1o'];
+
 window.WHEEL = {
   label: 'THE HY LIFE',
   children: [
@@ -113,8 +116,9 @@ window.WHEEL = {
     },
     {
       label: 'Graphics', reel: 'photo',
+      reelPosts: GRAPHICS_REEL,
       children: [
-        { label: 'Nostalgia & Noise', pod: { kind: 'gallery', title: 'Graphics', client: 'Nostalgia & Noise',
+        { label: 'Nostalgia & Noise', reelPosts: GRAPHICS_REEL, pod: { kind: 'gallery', title: 'Graphics', client: 'Nostalgia & Noise',
           brief: 'Flyers for every event, plus the features: interviews, research and trends.',
           sections: [
             { title: 'Flyers & announcements', posts: ['ph-dfnmjxggjpc', 'ph-dfgg1hdglpx', 'ph-df0fv05mvql', 'ph-ddut1ieit64', 'ph-dzwg8twdzbn', 'ph-dyabbh2iwbj', 'ph-dypg2wzflyz',
@@ -178,6 +182,8 @@ window.WHEEL = {
     const pod = c.pod; if (!pod || !pod.sections) return;
     const flyers = [], features = [];
     pod.sections.forEach(s => (s.posts || []).forEach(k => (/^Flyers/.test(s.title) ? flyers : features).push(k)));
+    // Halston, Dec 9: the Art & Sports "parallels" post is also featured here (it stays in the Art & Sports recap too)
+    if (c.label === 'Nostalgia & Noise') features.unshift('ig-da0k8znm1o');
     const feat = [...new Set(features)];
     pod.sections = [{ title: 'Flyers', posts: [...new Set(flyers)].filter(k => !feat.includes(k)) }, { title: 'Features', posts: feat }];
   });
