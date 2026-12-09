@@ -472,10 +472,10 @@ const partnersHTML = list => {
   if (!list || !list.length) return "";
   const one = list.map(x => Array.isArray(x) ? x : [x, ""]).map(([name, h]) =>
     `<li title="${esc(name.replace(/\n/g, " "))}">${h ? `<img src="media/logos/p/${h}.jpg" alt="" loading="lazy" onerror="this.remove()">` : ""}<span>${esc(name).replace(/\n/g, "<br>")}</span></li>`).join("");
-  const label = `<p class="mq-label">Brands I partnered with</p>`;
+  const label = `<p class="mq-label">Partners</p>`;
   // a few logos just sit still, each once; a longer list drifts in a loop (one copy trails the other so it never jumps)
-  if (list.length <= 6) return `${label}<div class="mq still" aria-label="Brands I partnered with"><ul>${one}</ul></div>`;
-  return `${label}<div class="mq" aria-label="Brands I partnered with"><ul style="--mq:${Math.max(18, list.length * 4)}s">${one}${one}</ul></div>`;
+  if (list.length <= 6) return `${label}<div class="mq still" aria-label="Partners"><ul>${one}</ul></div>`;
+  return `${label}<div class="mq" aria-label="Partners"><ul style="--mq:${Math.max(18, list.length * 4)}s">${one}${one}</ul></div>`;
 };
 // brands Halston has worked with, as a moving logo strip on About
 const WORKED = [['Nostalgia & Noise', 'nostalgiaandnoise'], ['Insomniac Radio', 'insomniacradio'], ['Breakaway', 'breakaway'], ['Nostalgia Airways', 'nostalgiaairways'],
@@ -484,7 +484,7 @@ const WORKED = [['Nostalgia & Noise', 'nostalgiaandnoise'], ['Insomniac Radio', 
 const CLIENT_MARK = { 'Nostalgia & Noise': 'nostalgiaandnoise', 'Nostalgia Airways': 'nostalgiaairways', 'Breakaway': 'breakaway' };
 const clientHTML = c => { if (!c) return ''; const L = (window.LOGOS || {})[c]; if (L) return `<img class="logo" src="${L}" alt="${esc(c)}">`; const h = CLIENT_MARK[c.split(' · ')[0]];
   return `<p class="client">${h ? `<img class="client-mark" src="media/logos/p/${h}.jpg" alt="" onerror="this.remove()">` : ''}<span>${esc(c)}</span></p>`; };
-const workedHTML = () => partnersHTML(WORKED).replace(/Brands I partnered with/g, 'Brands I’ve worked with');
+const workedHTML = () => partnersHTML(WORKED).replace(/Partners/g, 'Brands I’ve worked with');
 const POD = {
     gallery: p => {
       const sections = (p.sections || [{ posts: p.posts }])
