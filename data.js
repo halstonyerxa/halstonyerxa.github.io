@@ -208,27 +208,27 @@ window.WHEEL = {
   if (hangar) { hangar.label = 'The Hangar Experience'; Object.assign(hangar.pod, { title: 'The Hangar Experience', client: 'Nostalgia Airways' }); }
   // Halston's role, where the venue was, and the partners ranked biggest name first (from the event captions on Instagram, Dec 8)
 // one line per campaign: what it was + what she did (Halston, Dec 9: the old two-line version felt too long)
-const ROLE = 'creative directed, shot, edited and strategized by me.';
-const ROLE2 = 'shot, edited and strategized by me.'; // rollouts where she didn't creative direct a shoot
+const ROLE = 'Creative directed, shot, edited and strategized by me.';
+const ROLE2 = 'Shot, edited and strategized by me.'; // rollouts where she didn't creative direct a shoot
 // [name, Instagram handle]; the handle finds the logo in media/logos/p/
 const INFO = {
-  'The Hangar Experience': { brief: 'From the first clue to the landing, ' + ROLE, venue: 'Dallas Executive Airport', partners: [
+  'The Hangar Experience': { brief: '1,500+ passengers. 5 DJs. Zero turbulence. ' + ROLE, venue: 'Dallas Executive Airport', partners: [
     ['Jack Daniel’s', 'jackdaniels_us'], ['Stella Artois', 'stellaartois'], ['Corona', 'corona'], ['Bloom Nutrition', 'bloomsupps'],
     ['Manhattan Project\nBeer Co.', 'manhattanprojectbeer'], ['Spiked Ade', 'drinkspikedade'], ['Vamos', 'drinkvamos'], ['FK Body', 'fkbodyfit'],
     ['Gallery DeFi', 'gallerydefi'], ['Nosta', 'withnosta'], ['VVAULT', 'vaultvv']] },
-  'Garden Gallery': { brief: 'The second annual Garden Gallery, ' + ROLE, venue: 'East Dock', partners: [ ['East Dock', 'east.dock'],
+  'Garden Gallery': { brief: 'Art in full bloom inside a 62,000 sq. ft. historic dock. ' + ROLE, venue: 'East Dock', partners: [ ['East Dock', 'east.dock'],
     ['vitaminwater', 'vitaminwater'], ['smartwater', 'smartwater'], ['Monaco', 'drinkmonaco'], ['Montucky Cold Snacks', 'montuckycoldsnacks'],
     ['Loverboy', 'drinkloverboy'], ['Elevate Coffee Trading', 'elevatecoffeetrading'], ['Kota Wellness', 'kota.wellness'], ['Tea Notes', 'teanotes.co']] },
-  'Without White Walls': { brief: 'The third annual Without White Walls, ' + ROLE, venue: 'Green Light Social', partners: [['Green Light Social', 'greenlightsocialdtx']] },
-  'Studio Saturdays': { brief: 'Saturdays of live music and art at Nostalgia Studio, ' + ROLE2, venue: 'Nostalgia Studio', partners: [
+  'Without White Walls': { brief: 'Where the crowd became the canvas. ' + ROLE, venue: 'Green Light Social', partners: [['Green Light Social', 'greenlightsocialdtx']] },
+  'Studio Saturdays': { brief: 'Dallas’ creative community, one Saturday at a time. ' + ROLE2, venue: 'Nostalgia Studio', partners: [
     ['High Noon', 'highnoonsunsips'], ['Monaco', 'drinkmonaco'], ['Epic Western', 'epicwestern'], ['Four Corners Brewing', 'fcbrewing'],
     ['The Stewpot', 'stewpotdallas'], ['GPL House Series', 'gplhouseseries'], ['Studio Sessions', 'studiosessionsdtx'], ['VVAULT', 'vaultvv']] },
-  'Art & Music Fair': { brief: 'The Art & Music Fair at Four Corners Brewing, ' + ROLE2, venue: 'Four Corners Brewing', partners: [
+  'Art & Music Fair': { brief: 'Two days of live bands, DJs and art under one brewery roof. ' + ROLE2, venue: 'Four Corners Brewing', partners: [
     ['JD Sports', 'jdsportsus'], ['Four Corners Brewing', 'fcbrewing'], ['GPL House Series', 'gplhouseseries'], ['CD Club', 'cdclubuncut'],
     ['Courtesy Of', 'courtesy.of__'], ['While We’re Young', 'whilewereyoung____'], ['Astre', 'astre.is']] },
-  'Summer on the Skyline': { brief: 'A rooftop night at the Thompson Hotel, ' + ROLE2, venue: 'Thompson Hotel Dallas', partners: [
+  'Summer on the Skyline': { brief: 'Open bar, poolside DJs and the whole skyline. ' + ROLE2, venue: 'Thompson Hotel Dallas', partners: [
     ['Tito’s Handmade Vodka', 'titosvodka'], ['LALO Tequila', 'lalospirits'], ['Thompson Dallas', 'thompsonhoteldallas'], ['SWMWR by Courtney', 'swmwrbycourtney']] },
-  'Art & Sports': { brief: 'Where art and sports meet at Catbird, ' + ROLE2, venue: 'Catbird, Thompson Hotel Dallas', partners: [
+  'Art & Sports': { brief: '11 of Dallas’ creatives and athletes on where art and sports meet. ' + ROLE2, venue: 'Catbird, Thompson Hotel Dallas', partners: [
     ['Thompson Dallas', 'thompsonhoteldallas'], ['Catbird', 'catbirddallas']] }
 };
   camps.forEach(c => { if (INFO[c.label] && c.pod) Object.assign(c.pod, INFO[c.label]); });
