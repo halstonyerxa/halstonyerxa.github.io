@@ -639,7 +639,7 @@ const POD = {
     const ig = p.url ? `<a class="ig" href="${p.url}" target="_blank" rel="noopener" title="Open on ${where}" aria-label="Open on ${where}">${yt ? ICON_YT : ICON_IG}</a>` : '';
     const meta = `<figcaption class="meta">${name ? `<b>${esc(name)}</b>` : ''}${views ? `<span>${esc(views)}</span>` : ''}</figcaption>${ig}`;
 
-    const cls = `card ${big ? 'big' : 'small'}${p.t === 'video' ? '' : ' photo'}`;
+    const cls = `card ${big ? 'big' : 'small'}${p.t === 'video' ? '' : ' photo'}${p.url ? '" data-url="' + p.url + '" title="Open on ' + where : ''}`;
     if (p.t === 'video') return `<figure class="${cls}"><div class="media"><video data-src="${p.src}" poster="${p.poster || ''}" muted loop playsinline preload="none"></video><span class="sound">Sound off</span>${meta}</div></figure>`;
     return `<figure class="${cls}"><div class="media"><img src="${p.src}" alt="${esc(name)}" loading="lazy">${meta}</div></figure>`;
   }
@@ -652,6 +652,7 @@ const POD = {
         t.onmouseleave = () => { const v = t.querySelector('video'); if (v) v.pause(); t.classList.remove('playing'); };
       });
       track.querySelectorAll('.tile[data-url]').forEach(t => { t.onclick = () => window.open(t.dataset.url, '_blank', 'noopener'); });
+      track.querySelectorAll('.card.photo[data-url]').forEach(c => { c.onclick = e => { if (!e.target.closest('a')) window.open(c.dataset.url, '_blank', 'noopener'); }; });
 
 
     if (io) io.disconnect();
@@ -664,6 +665,8 @@ const POD = {
       io.observe(v);
       v.parentElement.onclick = e => {
         if (e.target.closest('a')) return; // the Instagram button opens the post instead
+        const url = v.closest('.card').dataset.url;
+        if (url && !e.target.closest('.sound')) { window.open(url, '_blank', 'noopener'); return; } // the whole card opens the post; the pill toggles sound
 
         const card = v.closest('.card'), on = v.muted;
         track.querySelectorAll('.card.unmuted').forEach(c => { c.classList.remove('unmuted'); c.querySelector('video').muted = true; c.querySelector('.sound').textContent = 'Sound off'; });

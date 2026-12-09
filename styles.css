@@ -455,3 +455,7 @@ body.lifestyle .topnav a:not(.cta):hover { color: #f0a5ee; border-bottom-color: 
   .grid { align-items: stretch; }
   .grid .card .media, .grid .card.photo .media, .grid .card.big .media { aspect-ratio: 4 / 5 !important; height: auto !important; }
 }
+
+/* whole card opens the post; the sound pill is its own button (Dec 8) */
+.card .sound { cursor: pointer; pointer-events: auto; z-index: 2; }
+.card .sound:hover { background: rgba(11,11,11,.85); }
