@@ -480,3 +480,15 @@ body.lifestyle .topnav a:not(.cta):hover { color: #f0a5ee; border-bottom-color: 
 .bg .layer { mix-blend-mode: normal; transition: opacity 1.6s ease-in-out, transform 7s linear; }
 .bg .layer.show { opacity: 1; }
 body.lifestyle .bg .layer { mix-blend-mode: normal; }
+
+/* Dec 29: phones, the feed's @handle and post count sit on their own lines */
+.feed-head { gap: 16px; }
+@media (max-width: 760px) {
+  .feed-head { flex-direction: column; align-items: flex-start; gap: 5px; margin-top: 16px; padding: 10px 0 14px; }
+  .feed-head span { line-height: 1.4; }
+}
+/* touch screens: chapter buttons don't stay lit after a tap */
+@media (hover: none) {
+  body .pod.pod .chapters.chapters button:hover { background: none; color: inherit; border-color: var(--line); }
+  body .pod.pod .chapters.chapters button:active { background: #fff; color: var(--ink); }
+}

@@ -455,7 +455,13 @@ function showClip() {
     const np = $('#nextp'); if (np) np.onclick = () => step(1);
     track.querySelectorAll('.chapters button').forEach(b => b.onclick = () => {
       const t = $('#sec-' + b.dataset.sec);
-      if (t) track.scrollTo({ left: t.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft), behavior: 'smooth' });
+      if (!t) return;
+      // desktop pods scroll sideways, phones scroll down: go to the section either way
+      const a = t.getBoundingClientRect(), b0 = track.getBoundingClientRect(), cs = getComputedStyle(track);
+      const down = cs.flexDirection === 'column';
+      track.scrollTo({ behavior: 'smooth', ...(down
+        ? { top: track.scrollTop + a.top - b0.top }
+        : { left: track.scrollLeft + a.left - b0.left - parseFloat(cs.paddingLeft) }) });
     });
 
     wireMedia();
